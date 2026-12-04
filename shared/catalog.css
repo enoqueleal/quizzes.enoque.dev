@@ -1,0 +1,61 @@
+/*
+ * Catálogo de quizzes (página inicial). A base vem de /shared/base.css.
+ */
+
+.quiz-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 16px;
+}
+
+/* O cartão inteiro é clicável, mas o link é só o título (nome acessível = título do quiz) */
+.quiz-card {
+    position: relative;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    padding: 20px 22px;
+    transition: border-color var(--speed), background-color var(--speed);
+}
+
+.quiz-card:hover {
+    border-color: var(--accent-strong);
+    background: var(--accent-soft);
+}
+
+.quiz-card-title {
+    font-size: 1.25rem;
+    margin: 0 0 6px;
+}
+
+.quiz-card-title a {
+    color: var(--accent-strong);
+    text-decoration: none;
+}
+
+.quiz-card-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-sm);
+}
+
+.quiz-card-title a:focus-visible {
+    outline: none;
+}
+
+.quiz-card-title a:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.quiz-card-description {
+    margin: 0 0 12px;
+}
+
+.quiz-card .meta {
+    margin: 0;
+}

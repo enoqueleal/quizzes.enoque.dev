@@ -2,8 +2,8 @@
  * Textos de interface do quiz e preferência de idioma.
  * As perguntas ficam em questions.js.
  *
- * Contrato compartilhado com a página principal e o blog (blog.enoque.dev),
- * em /js/prefs.js: preferredLanguage = 'pt' | 'en', em cookie no domínio
+ * Contrato compartilhado com a página principal (enoque.dev), o blog
+ * (blog.enoque.dev) e o catálogo de quizzes, em /shared/prefs.js: preferredLanguage = 'pt' | 'en', em cookie no domínio
  * enoque.dev, com localStorage de reserva.
  */
 (function () {
@@ -17,7 +17,7 @@
             htmlLang: 'pt-BR',
             title: 'Design Patterns Quiz',
             description: 'Você conhece design patterns? Responda o quiz, veja as explicações e descubra.',
-            backToSite: 'enoque.dev',
+            backToCatalog: 'Quizzes',
             switchLanguage: 'English',
             switchLanguageLabel: 'English: mudar o idioma para inglês',
             intro: {
@@ -55,7 +55,7 @@
             htmlLang: 'en',
             title: 'Design Patterns Quiz',
             description: 'Do you know design patterns? Take the quiz, read the explanations and find out.',
-            backToSite: 'enoque.dev',
+            backToCatalog: 'Quizzes',
             switchLanguage: 'Português',
             switchLanguageLabel: 'Português: switch language to Portuguese',
             intro: {

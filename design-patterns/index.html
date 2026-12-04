@@ -7,8 +7,8 @@
     <title>Design Patterns Quiz</title>
     <meta name="description" content="Você conhece design patterns? Responda o quiz, veja as explicações e descubra.">
     <meta name="color-scheme" content="light dark">
-    <!-- Preferências compartilhadas com a página principal e o blog (cookie em enoque.dev) -->
-    <script src="/js/prefs.js"></script>
+    <!-- Preferências compartilhadas com a página principal, o blog e o catálogo (cookie em enoque.dev) -->
+    <script src="/shared/prefs.js"></script>
     <script>
         // Tema escolhido no blog (preferredTheme), aplicado antes do primeiro paint
         (function () {
@@ -23,9 +23,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="/shared/base.css">
     <link rel="stylesheet" href="style.css">
 
-    <!-- Google Analytics (GA4): mesma propriedade da página principal e do blog -->
+    <!-- Google Analytics (GA4): mesma propriedade da página principal, do blog e do catálogo -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-X9L3PKSVL0"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -37,7 +38,7 @@
 
 <body>
     <header class="topbar">
-        <a class="back-link" href="https://enoque.dev/"><span aria-hidden="true">←</span> <span data-i18n="backToSite">enoque.dev</span></a>
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> <span data-i18n="backToCatalog">Quizzes</span></a>
         <button type="button" id="lang-toggle" class="lang-toggle">English</button>
     </header>
 
