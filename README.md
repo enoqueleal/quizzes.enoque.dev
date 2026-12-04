@@ -54,6 +54,8 @@ O contrato está em `shared/prefs.js`, que é **cópia idêntica** de `js/prefs.
 
 Todo push na `master` roda `.github/workflows/deploy.yml`, que copia `index.html`, `shared/` e as pastas de quiz para `_site/` e publica no GitHub Pages. Arquivos internos (`e2e/`, `openspec/`, `README.md`) não são publicados.
 
+O deploy também pode ser disparado à mão, em Actions → Deploy quizzes → Run workflow, por exemplo para republicar sem um commit novo.
+
 Configuração do repositório: Settings → Pages → Source = "GitHub Actions" e Custom domain = `quizzes.enoque.dev`, com "Enforce HTTPS". No Cloudflare, `CNAME quizzes → enoqueleal.github.io`, em "DNS only".
 
 As métricas vão para a mesma propriedade GA4 (`G-X9L3PKSVL0`) do site e do blog.
