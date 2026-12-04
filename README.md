@@ -1,0 +1,59 @@
+# quizzes.enoque.dev
+
+Quizzes de programação do [enoque.dev](https://enoque.dev/), publicados em <https://quizzes.enoque.dev/>.
+
+| Endereço | Pasta | O que é |
+|---|---|---|
+| `/` | `index.html` | Catálogo: lista todos os quizzes |
+| `/design-patterns/` | `design-patterns/` | Design Patterns Quiz |
+| `/shared/` | `shared/` | Estilos e scripts comuns |
+
+Tudo é HTML, CSS e JavaScript estáticos, sem build e sem dependências.
+
+## Rodar localmente
+
+```sh
+python3 -m http.server 8767
+```
+
+Abra <http://localhost:8767/>. Os caminhos são absolutos (`/shared/...`), então sirva a raiz do repositório, e não uma subpasta.
+
+## Organização
+
+```
+index.html            catálogo
+shared/
+  base.css            paleta, fontes, temas claro/escuro, cabeçalho, cartão e botões
+  catalog.css         estilos do catálogo
+  catalog.js          lista de quizzes (a única a editar para publicar um quiz)
+  catalog-page.js     monta o catálogo e o seletor de idioma
+  prefs.js            contrato de preferências (ver abaixo)
+design-patterns/      um quiz por pasta
+  index.html  style.css  i18n.js  questions.js  script.js
+```
+
+Cada quiz carrega `/shared/base.css` e `/shared/prefs.js`, e tem no cabeçalho o link "← Quizzes", que leva ao catálogo. O catálogo tem o link "← enoque.dev".
+
+## Adicionar um quiz
+
+1. Crie a pasta na raiz, por exemplo `java/`, a partir de `design-patterns/`.
+2. Adicione a entrada em `shared/catalog.js`, com `id` igual ao nome da pasta, o número de perguntas e os textos em PT e EN.
+3. Acrescente a pasta na linha `cp -R` de `.github/workflows/deploy.yml`.
+
+## Idioma, tema e preferências
+
+O idioma (`preferredLanguage`: `pt` | `en`) e o tema (`preferredTheme`: `auto` | `light` | `dark`) são compartilhados com <https://enoque.dev/> e <https://blog.enoque.dev/>:
+
+- gravados num cookie com `Domain=enoque.dev`, válido em todos os subdomínios, e no `localStorage`, como reserva;
+- lidos primeiro do cookie, depois do `localStorage`;
+- o tema é escolhido no blog e aplicado aqui antes do primeiro paint.
+
+O contrato está em `shared/prefs.js`, que é **cópia idêntica** de `js/prefs.js` em [enoqueleal.github.io](https://github.com/enoqueleal/enoqueleal.github.io) e de `assets/prefs.js` em [blog.enoque.dev](https://github.com/enoqueleal/blog.enoque.dev). Ao mudar um, mude os três.
+
+## Deploy
+
+Todo push na `master` roda `.github/workflows/deploy.yml`, que copia `index.html`, `shared/` e as pastas de quiz para `_site/` e publica no GitHub Pages. Arquivos internos (`e2e/`, `openspec/`, `README.md`) não são publicados.
+
+Configuração do repositório: Settings → Pages → Source = "GitHub Actions" e Custom domain = `quizzes.enoque.dev`, com "Enforce HTTPS". No Cloudflare, `CNAME quizzes → enoqueleal.github.io`, em "DNS only".
+
+As métricas vão para a mesma propriedade GA4 (`G-X9L3PKSVL0`) do site e do blog.
