@@ -2,8 +2,9 @@
 #   /                   catálogo (index.html), com a lista de shared/catalog.js
 #   /shared/            estilos e scripts comuns (prefs.js é cópia idêntica do site e do blog)
 #   /design-patterns/   Design Patterns Quiz
-# Quiz novo: crie a pasta, adicione a entrada em shared/catalog.js e acrescente a pasta
-# na linha "cp -R" abaixo. Arquivos internos (e2e/, openspec/, README.md) não são publicados.
+#   /aws/               AWS Quiz
+# Quiz novo: crie a pasta (index.html, content.js, questions.js), adicione a entrada em
+# shared/catalog.js e acrescente a pasta na linha "cp -R" abaixo. Arquivos internos (e2e/, openspec/, README.md) não são publicados.
 # Requer Settings → Pages → Source = "GitHub Actions" e Custom domain = quizzes.enoque.dev.
 name: Deploy quizzes
 
@@ -34,7 +35,7 @@ jobs:
       - name: Montar catálogo e quizzes
         run: |
           mkdir -p _site
-          cp -R index.html shared design-patterns _site/
+          cp -R index.html shared design-patterns aws _site/
           find _site -name '.DS_Store' -delete
 
       - name: Enviar artefato

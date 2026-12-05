@@ -13,5 +13,14 @@ window.QUIZ_CATALOG = [
             pt: 'Teste seus conhecimentos sobre os padrões de projeto catalogados pelo GoF.',
             en: 'Test your knowledge of the design patterns cataloged by the GoF.'
         }
+    },
+    {
+        id: 'aws',
+        questions: 5,
+        title: { pt: 'AWS', en: 'AWS' },
+        description: {
+            pt: 'Teste seus conhecimentos sobre os principais serviços da AWS.',
+            en: 'Test your knowledge of the main AWS services.'
+        }
     }
 ];
