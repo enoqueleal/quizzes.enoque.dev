@@ -1,5 +1,7 @@
 /*
- * Design Patterns Quiz: JavaScript nativo, sem dependências.
+ * Motor dos quizzes de quizzes.enoque.dev: JavaScript nativo, sem dependências.
+ * Cada quiz fornece window.QUIZ_QUESTIONS (questions.js) e window.QUIZ_CONTENT (content.js);
+ * os textos de interface vêm de /shared/quiz-i18n.js.
  *
  * Todo o estado fica em `state`, e render() desenha a tela atual a partir dele.
  * Trocar o idioma só redesenha a tela, então o progresso é preservado.

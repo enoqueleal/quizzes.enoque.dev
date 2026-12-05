@@ -1,6 +1,7 @@
 /*
- * Textos de interface do quiz e preferência de idioma.
- * As perguntas ficam em questions.js.
+ * Textos de interface comuns a todos os quizzes e preferência de idioma.
+ * Os textos de cada quiz (título, descrição, tela inicial, link do blog) ficam
+ * em <quiz>/content.js (window.QUIZ_CONTENT); as perguntas, em <quiz>/questions.js.
  *
  * Contrato compartilhado com a página principal (enoque.dev), o blog
  * (blog.enoque.dev) e o catálogo de quizzes, em /shared/prefs.js: preferredLanguage = 'pt' | 'en', em cookie no domínio
@@ -15,15 +16,11 @@
     const STRINGS = {
         pt: {
             htmlLang: 'pt-BR',
-            title: 'Design Patterns Quiz',
-            description: 'Você conhece design patterns? Responda o quiz, veja as explicações e descubra.',
             backToCatalog: 'Quizzes',
             switchLanguage: 'English',
             switchLanguageLabel: 'English: mudar o idioma para inglês',
             intro: {
                 kicker: 'Quiz',
-                heading: 'Design Patterns',
-                lead: 'Teste seus conhecimentos sobre os padrões de projeto catalogados pelo GoF. A cada resposta você vê uma explicação curta.',
                 count: '{n} perguntas',
                 duration: 'cerca de 2 minutos',
                 start: 'Começar'
@@ -47,21 +44,16 @@
                 },
                 reviewHeading: 'Revise suas respostas',
                 yourAnswer: 'Sua resposta: {answer}',
-                tryAgain: 'Tentar novamente',
-                readBlog: 'Ler sobre Design Patterns no blog'
+                tryAgain: 'Tentar novamente'
             }
         },
         en: {
             htmlLang: 'en',
-            title: 'Design Patterns Quiz',
-            description: 'Do you know design patterns? Take the quiz, read the explanations and find out.',
             backToCatalog: 'Quizzes',
             switchLanguage: 'Português',
             switchLanguageLabel: 'Português: switch language to Portuguese',
             intro: {
                 kicker: 'Quiz',
-                heading: 'Design Patterns',
-                lead: 'Test your knowledge of the design patterns cataloged by the GoF. After each answer you get a short explanation.',
                 count: '{n} questions',
                 duration: 'about 2 minutes',
                 start: 'Start'
@@ -85,11 +77,22 @@
                 },
                 reviewHeading: 'Review your answers',
                 yourAnswer: 'Your answer: {answer}',
-                tryAgain: 'Try again',
-                readBlog: 'Read about Design Patterns on the blog'
+                tryAgain: 'Try again'
             }
         }
     };
+
+    // Textos do quiz (content.js) entram nas mesmas chaves usadas pelo motor
+    const CONTENT = window.QUIZ_CONTENT || {};
+    Object.keys(STRINGS).forEach(function (lang) {
+        const c = CONTENT[lang] || {};
+        const s = STRINGS[lang];
+        s.title = c.title;
+        s.description = c.description;
+        s.intro.heading = c.heading;
+        s.intro.lead = c.lead;
+        s.result.readBlog = c.readBlog;
+    });
 
     const prefs = window.enoquePrefs || { get: function () { return null; }, set: function () {} };
 
@@ -137,7 +140,7 @@
         },
 
         blogUrl: function () {
-            return this.lang === 'pt' ? 'https://blog.enoque.dev/' : 'https://blog.enoque.dev/en/';
+            return (CONTENT[this.lang] || {}).blogUrl;
         }
     };
 
