@@ -6,6 +6,7 @@ Quizzes de programação do [enoque.dev](https://enoque.dev/), publicados em <ht
 |---|---|---|
 | `/` | `index.html` | Catálogo: lista todos os quizzes |
 | `/design-patterns/` | `design-patterns/` | Design Patterns Quiz |
+| `/aws/` | `aws/` | AWS Quiz: os principais serviços da AWS |
 | `/shared/` | `shared/` | Estilos e scripts comuns |
 
 Tudo é HTML, CSS e JavaScript estáticos, sem build e sem dependências.
@@ -28,17 +29,27 @@ shared/
   catalog.js          lista de quizzes (a única a editar para publicar um quiz)
   catalog-page.js     monta o catálogo e o seletor de idioma
   prefs.js            contrato de preferências (ver abaixo)
-design-patterns/      um quiz por pasta
-  index.html  style.css  i18n.js  questions.js  script.js
+  quiz.js             motor dos quizzes: telas, pontuação, feedback, revisão e teclado
+  quiz.css            estilos dos quizzes
+  quiz-i18n.js        textos de interface (PT/EN) e escolha do idioma
+design-patterns/      um quiz por pasta, só com o conteúdo dele
+  index.html          igual ao dos outros quizzes, exceto <title> e description
+  content.js          textos do quiz: título, descrição, tela inicial e link do blog
+  questions.js        perguntas, alternativas, resposta certa e explicações
+aws/
+  index.html  content.js  questions.js
 ```
 
-Cada quiz carrega `/shared/base.css` e `/shared/prefs.js`, e tem no cabeçalho o link "← Quizzes", que leva ao catálogo. O catálogo tem o link "← enoque.dev".
+Cada quiz carrega `/shared/base.css`, `/shared/prefs.js` e o motor (`/shared/quiz.*`), e tem no cabeçalho o link "← Quizzes", que leva ao catálogo. O catálogo tem o link "← enoque.dev".
 
 ## Adicionar um quiz
 
-1. Crie a pasta na raiz, por exemplo `java/`, a partir de `design-patterns/`.
-2. Adicione a entrada em `shared/catalog.js`, com `id` igual ao nome da pasta, o número de perguntas e os textos em PT e EN.
-3. Acrescente a pasta na linha `cp -R` de `.github/workflows/deploy.yml`.
+1. Crie a pasta na raiz, por exemplo `java/`, copiando `index.html`, `content.js` e `questions.js` de um quiz existente.
+2. No `index.html`, troque só o `<title>` e a `description`. Em `content.js`, escreva os textos do quiz em PT e EN e os links do blog. Em `questions.js`, as perguntas: a resposta certa (`answer`) fica fora dos idiomas, e as alternativas precisam estar na mesma ordem em `pt` e `en`.
+3. Adicione a entrada em `shared/catalog.js`, com `id` igual ao nome da pasta, o número de perguntas e os textos do cartão em PT e EN.
+4. Acrescente a pasta na linha `cp -R` de `.github/workflows/deploy.yml`.
+
+O motor, o catálogo e os outros quizzes não mudam. Os testes e2e percorrem o `catalog.js`, então o quiz novo já é testado.
 
 ## Idioma, tema e preferências
 
