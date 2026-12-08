@@ -20,6 +20,19 @@
 
     let state = newState('intro');
 
+    /* ---------- métricas (GA4) ---------- */
+
+    // id do quiz = nome da pasta (/aws/ -> 'aws'), o mesmo do catálogo
+    const QUIZ_ID = location.pathname.split('/').filter(Boolean)[0] || '';
+
+    // Envia um evento ao GA4, se o gtag estiver na página; nunca quebra o quiz
+    function track(name, params) {
+        if (typeof window.gtag !== 'function') return;
+        try {
+            window.gtag('event', name, Object.assign({ quiz_id: QUIZ_ID, language: i18n.lang }, params));
+        } catch (e) { /* métricas são opcionais */ }
+    }
+
     function newState(screen) {
         return {
             screen: screen,          // 'intro' | 'question' | 'result'
@@ -210,7 +223,9 @@
     /* ---------- ações ---------- */
 
     function start() {
+        const again = state.screen === 'result';
         state = newState('question');
+        track('quiz_start', { restart: again });
         render('#screen-title');
         announce(i18n.t('progress', { current: 1, total: QUESTIONS.length }));
     }
@@ -223,6 +238,7 @@
         state.answers[state.index] = original;
         render('#next');
         const ok = original === q.answer;
+        track('quiz_answer', { question_id: q.id, question_number: state.index + 1, correct: ok });
         announce((ok ? i18n.t('correct') : i18n.t('incorrect') + '. ' +
             i18n.t('correctAnswerIs', { answer: text(q).choices[q.answer] })) + '. ' + text(q).explanation);
     }
@@ -235,6 +251,13 @@
             announce(i18n.t('progress', { current: state.index + 1, total: QUESTIONS.length }));
         } else {
             state.screen = 'result';
+            const s = score();
+            track('quiz_complete', {
+                score: s,
+                total: QUESTIONS.length,
+                percent: Math.round(100 * s / QUESTIONS.length),
+                tier: tier(s, QUESTIONS.length)
+            });
             render('#screen-title');
         }
     }

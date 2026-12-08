@@ -69,4 +69,14 @@ O deploy também pode ser disparado à mão, em Actions → Deploy quizzes → R
 
 Configuração do repositório: Settings → Pages → Source = "GitHub Actions" e Custom domain = `quizzes.enoque.dev`, com "Enforce HTTPS". No Cloudflare, `CNAME quizzes → enoqueleal.github.io`, em "DNS only".
 
-As métricas vão para a mesma propriedade GA4 (`G-X9L3PKSVL0`) do site e do blog.
+## Métricas
+
+O catálogo e os quizzes enviam dados para a propriedade GA4 dos quizzes, `G-XL3ZNVC2SJ` (o snippet do `gtag.js` fica no `<head>` de cada `index.html`). Além das visualizações de página, o motor (`shared/quiz.js`) envia eventos, todos com `quiz_id` (nome da pasta) e `language` (`pt` | `en`):
+
+| Evento | Quando | Parâmetros extras |
+|---|---|---|
+| `quiz_start` | ao começar ou recomeçar | `restart` |
+| `quiz_answer` | a cada resposta | `question_id`, `question_number`, `correct` |
+| `quiz_complete` | ao chegar ao resultado | `score`, `total`, `percent`, `tier` |
+
+Para usar os parâmetros nos relatórios, registre-os no GA em Admin → Definições personalizadas (dimensões: `quiz_id`, `language`, `question_id`, `tier`; métricas: `score`, `percent`).
